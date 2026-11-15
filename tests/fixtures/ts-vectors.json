@@ -1,0 +1,1613 @@
+{
+  "_source": "Made by packages/php-vectors.mjs from the built @basilbook TypeScript packages. Do not edit by hand: change the TypeScript and run it again.",
+  "now": "2026-11-15T03:04:05.123Z",
+  "config": {
+    "username": "shop-login",
+    "password": "shop-password",
+    "apiKey": "canadia-key-for-vectors",
+    "baseUrl": "https://canadia.test/gw/"
+  },
+  "cases": [
+    {
+      "name": "KHQR",
+      "call": "createKhqr",
+      "args": [
+        {
+          "externalId": "o1",
+          "amount": 450,
+          "currency": "USD"
+        }
+      ],
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":0,\"message\":null,\"errorCode\":null},\"data\":{\"token\":\"eyJhbGciOiJIUzUxMiJ9.eyJleHAiOjE3OTQ3MTI0NDUuMTIzfQ.sig\"}}"
+        },
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":0,\"message\":null,\"errorCode\":null},\"data\":{\"paymentId\":\"p1\",\"paymentQr\":\"00020101021230\",\"paymentKHQRLink\":\"https://x\",\"paymentTimeoutMillis\":1763176145123}}"
+        }
+      ],
+      "config": {},
+      "result": {
+        "paymentId": "p1",
+        "qr": "00020101021230",
+        "link": "https://x",
+        "expiresAt": 1763176145123
+      },
+      "requests": [
+        {
+          "url": "https://canadia.test/gw/api/authenticate",
+          "body": {
+            "username": "shop-login",
+            "password": "shop-password",
+            "timestamp": "1794711845123",
+            "hash": "378e69f787233e6bdd7e68467ff770afdc775fd81186ba7d727839c8a75802dd"
+          },
+          "authorization": null
+        },
+        {
+          "url": "https://canadia.test/gw/tps/api/payment/init",
+          "body": {
+            "amount": 4.5,
+            "ccy": "USD",
+            "externalId": "o1",
+            "paymentType": "KHQR",
+            "timestamp": "1794711845123",
+            "hash": "cc6d31b5b23be25be7343fc10c76ff28eae3d337f4651e2a51a92d278916e179"
+          },
+          "authorization": "Bearer eyJhbGciOiJIUzUxMiJ9.eyJleHAiOjE3OTQ3MTI0NDUuMTIzfQ.sig"
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "KHQR riel, named, with callback",
+      "call": "createKhqr",
+      "args": [
+        {
+          "externalId": "o2",
+          "amount": 20900,
+          "currency": "KHR",
+          "customerName": "Dara",
+          "callbackUrl": "https://shop.test/cb"
+        }
+      ],
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":0,\"message\":null,\"errorCode\":null},\"data\":{\"token\":\"eyJhbGciOiJIUzUxMiJ9.eyJleHAiOjE3OTQ3MTI0NDUuMTIzfQ.sig\"}}"
+        },
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":0,\"message\":null,\"errorCode\":null},\"data\":{\"paymentId\":7,\"paymentQr\":\"q\",\"paymentTimeoutMillis\":\"1763176145123\"}}"
+        }
+      ],
+      "config": {},
+      "result": {
+        "paymentId": "7",
+        "qr": "q",
+        "expiresAt": 1763176145123
+      },
+      "requests": [
+        {
+          "url": "https://canadia.test/gw/api/authenticate",
+          "body": {
+            "username": "shop-login",
+            "password": "shop-password",
+            "timestamp": "1794711845123",
+            "hash": "378e69f787233e6bdd7e68467ff770afdc775fd81186ba7d727839c8a75802dd"
+          },
+          "authorization": null
+        },
+        {
+          "url": "https://canadia.test/gw/tps/api/payment/init",
+          "body": {
+            "amount": 20900,
+            "ccy": "KHR",
+            "externalId": "o2",
+            "paymentType": "KHQR",
+            "customerName": "Dara",
+            "callbackUrl": "https://shop.test/cb",
+            "timestamp": "1794711845123",
+            "hash": "fe11deec3630ebe15cdcb99449a43454131fbecb5f17a1c21745a37a3e122262"
+          },
+          "authorization": "Bearer eyJhbGciOiJIUzUxMiJ9.eyJleHAiOjE3OTQ3MTI0NDUuMTIzfQ.sig"
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "KHQR sandbox, no link",
+      "config": {
+        "baseUrl": null,
+        "sandbox": true
+      },
+      "call": "createKhqr",
+      "args": [
+        {
+          "externalId": "o3",
+          "amount": 1,
+          "currency": "USD"
+        }
+      ],
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":0,\"message\":null,\"errorCode\":null},\"data\":{\"token\":\"eyJhbGciOiJIUzUxMiJ9.eyJleHAiOjE3OTQ3MTI0NDUuMTIzfQ.sig\"}}"
+        },
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":0,\"message\":null,\"errorCode\":null},\"data\":{\"paymentQr\":\"q\",\"paymentTimeoutMillis\":1}}"
+        }
+      ],
+      "result": {
+        "paymentId": "",
+        "qr": "q",
+        "expiresAt": 1
+      },
+      "requests": [
+        {
+          "url": "https://sandbox-pay.canadiabank.com.kh/sandbox/api/authenticate",
+          "body": {
+            "username": "shop-login",
+            "password": "shop-password",
+            "timestamp": "1794711845123",
+            "hash": "378e69f787233e6bdd7e68467ff770afdc775fd81186ba7d727839c8a75802dd"
+          },
+          "authorization": null
+        },
+        {
+          "url": "https://sandbox-pay.canadiabank.com.kh/sandbox/tps/api/payment/init",
+          "body": {
+            "amount": 0.01,
+            "ccy": "USD",
+            "externalId": "o3",
+            "paymentType": "KHQR",
+            "timestamp": "1794711845123",
+            "hash": "6369472491b4d156925c1fa8b1bb3196f48fe22bfb20d13991ffe080157b4dfa"
+          },
+          "authorization": "Bearer eyJhbGciOiJIUzUxMiJ9.eyJleHAiOjE3OTQ3MTI0NDUuMTIzfQ.sig"
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "KHQR production",
+      "config": {
+        "baseUrl": null
+      },
+      "call": "createKhqr",
+      "args": [
+        {
+          "externalId": "o3",
+          "amount": 10,
+          "currency": "USD"
+        }
+      ],
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":0,\"message\":null,\"errorCode\":null},\"data\":{\"token\":\"eyJhbGciOiJIUzUxMiJ9.eyJleHAiOjE3OTQ3MTI0NDUuMTIzfQ.sig\"}}"
+        },
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":0,\"message\":null,\"errorCode\":null},\"data\":{\"paymentId\":\"p\",\"paymentQr\":\"q\",\"paymentTimeoutMillis\":1}}"
+        }
+      ],
+      "result": {
+        "paymentId": "p",
+        "qr": "q",
+        "expiresAt": 1
+      },
+      "requests": [
+        {
+          "url": "https://pay.canadiabank.com.kh/payment-gateway/v2/api/authenticate",
+          "body": {
+            "username": "shop-login",
+            "password": "shop-password",
+            "timestamp": "1794711845123",
+            "hash": "378e69f787233e6bdd7e68467ff770afdc775fd81186ba7d727839c8a75802dd"
+          },
+          "authorization": null
+        },
+        {
+          "url": "https://pay.canadiabank.com.kh/payment-gateway/v2/tps/api/payment/init",
+          "body": {
+            "amount": 0.1,
+            "ccy": "USD",
+            "externalId": "o3",
+            "paymentType": "KHQR",
+            "timestamp": "1794711845123",
+            "hash": "f559e32578507d6ac6f3cec779028e5e616627dd4433a66ea649cd3536748f58"
+          },
+          "authorization": "Bearer eyJhbGciOiJIUzUxMiJ9.eyJleHAiOjE3OTQ3MTI0NDUuMTIzfQ.sig"
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "KHQR no QR",
+      "call": "createKhqr",
+      "args": [
+        {
+          "externalId": "o4",
+          "amount": 100,
+          "currency": "USD"
+        }
+      ],
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":0,\"message\":null,\"errorCode\":null},\"data\":{\"token\":\"eyJhbGciOiJIUzUxMiJ9.eyJleHAiOjE3OTQ3MTI0NDUuMTIzfQ.sig\"}}"
+        },
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":0,\"message\":null,\"errorCode\":null},\"data\":{\"paymentId\":\"p1\"}}"
+        }
+      ],
+      "config": {},
+      "error": "CanadiaRefused",
+      "message": "Canadia Bank refused the request: unknown (NO_QR)",
+      "reason": "unknown",
+      "canadiaCode": "NO_QR",
+      "requests": [
+        {
+          "url": "https://canadia.test/gw/api/authenticate",
+          "body": {
+            "username": "shop-login",
+            "password": "shop-password",
+            "timestamp": "1794711845123",
+            "hash": "378e69f787233e6bdd7e68467ff770afdc775fd81186ba7d727839c8a75802dd"
+          },
+          "authorization": null
+        },
+        {
+          "url": "https://canadia.test/gw/tps/api/payment/init",
+          "body": {
+            "amount": 1,
+            "ccy": "USD",
+            "externalId": "o4",
+            "paymentType": "KHQR",
+            "timestamp": "1794711845123",
+            "hash": "57926c20ffbd7340f8a1a9ce8495718f13b4754afd30d864231ad1b0c492ca08"
+          },
+          "authorization": "Bearer eyJhbGciOiJIUzUxMiJ9.eyJleHAiOjE3OTQ3MTI0NDUuMTIzfQ.sig"
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "KHQR no time",
+      "call": "createKhqr",
+      "args": [
+        {
+          "externalId": "o5",
+          "amount": 100,
+          "currency": "USD"
+        }
+      ],
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":0,\"message\":null,\"errorCode\":null},\"data\":{\"token\":\"eyJhbGciOiJIUzUxMiJ9.eyJleHAiOjE3OTQ3MTI0NDUuMTIzfQ.sig\"}}"
+        },
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":0,\"message\":null,\"errorCode\":null},\"data\":{\"paymentId\":\"p1\",\"paymentQr\":\"q\",\"paymentTimeoutMillis\":null}}"
+        }
+      ],
+      "config": {},
+      "error": "CanadiaRefused",
+      "message": "Canadia Bank refused the request: unknown (NO_QR)",
+      "reason": "unknown",
+      "canadiaCode": "NO_QR",
+      "requests": [
+        {
+          "url": "https://canadia.test/gw/api/authenticate",
+          "body": {
+            "username": "shop-login",
+            "password": "shop-password",
+            "timestamp": "1794711845123",
+            "hash": "378e69f787233e6bdd7e68467ff770afdc775fd81186ba7d727839c8a75802dd"
+          },
+          "authorization": null
+        },
+        {
+          "url": "https://canadia.test/gw/tps/api/payment/init",
+          "body": {
+            "amount": 1,
+            "ccy": "USD",
+            "externalId": "o5",
+            "paymentType": "KHQR",
+            "timestamp": "1794711845123",
+            "hash": "c6c92e55a6fa99a3ca279957d145e803269537a2dce85000c088b77b21ce339f"
+          },
+          "authorization": "Bearer eyJhbGciOiJIUzUxMiJ9.eyJleHAiOjE3OTQ3MTI0NDUuMTIzfQ.sig"
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "KHQR duplicate",
+      "call": "createKhqr",
+      "args": [
+        {
+          "externalId": "o6",
+          "amount": 100,
+          "currency": "USD"
+        }
+      ],
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":0,\"message\":null,\"errorCode\":null},\"data\":{\"token\":\"eyJhbGciOiJIUzUxMiJ9.eyJleHAiOjE3OTQ3MTI0NDUuMTIzfQ.sig\"}}"
+        },
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":1,\"message\":\"no\",\"errorCode\":\"PG_EXTERNAL_ID_EXIST\"},\"data\":null}"
+        }
+      ],
+      "config": {},
+      "error": "CanadiaRefused",
+      "message": "Canadia Bank refused the request: duplicate (PG_EXTERNAL_ID_EXIST)",
+      "reason": "duplicate",
+      "canadiaCode": "PG_EXTERNAL_ID_EXIST",
+      "requests": [
+        {
+          "url": "https://canadia.test/gw/api/authenticate",
+          "body": {
+            "username": "shop-login",
+            "password": "shop-password",
+            "timestamp": "1794711845123",
+            "hash": "378e69f787233e6bdd7e68467ff770afdc775fd81186ba7d727839c8a75802dd"
+          },
+          "authorization": null
+        },
+        {
+          "url": "https://canadia.test/gw/tps/api/payment/init",
+          "body": {
+            "amount": 1,
+            "ccy": "USD",
+            "externalId": "o6",
+            "paymentType": "KHQR",
+            "timestamp": "1794711845123",
+            "hash": "d013689834650705f7c52e0952b95f48922de8cd2ad326d0a679299baf64c168"
+          },
+          "authorization": "Bearer eyJhbGciOiJIUzUxMiJ9.eyJleHAiOjE3OTQ3MTI0NDUuMTIzfQ.sig"
+        }
+      ],
+      "logs": [
+        [
+          "warn",
+          "Canadia /tps/api/payment/init refused: PG_EXTERNAL_ID_EXIST"
+        ]
+      ]
+    },
+    {
+      "name": "KHQR unknown code",
+      "call": "createKhqr",
+      "args": [
+        {
+          "externalId": "o7",
+          "amount": 100,
+          "currency": "USD"
+        }
+      ],
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":0,\"message\":null,\"errorCode\":null},\"data\":{\"token\":\"eyJhbGciOiJIUzUxMiJ9.eyJleHAiOjE3OTQ3MTI0NDUuMTIzfQ.sig\"}}"
+        },
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":1,\"message\":\"no\",\"errorCode\":\"SOMETHING_NEW\"},\"data\":null}"
+        }
+      ],
+      "config": {},
+      "error": "CanadiaRefused",
+      "message": "Canadia Bank refused the request: unknown (SOMETHING_NEW)",
+      "reason": "unknown",
+      "canadiaCode": "SOMETHING_NEW",
+      "requests": [
+        {
+          "url": "https://canadia.test/gw/api/authenticate",
+          "body": {
+            "username": "shop-login",
+            "password": "shop-password",
+            "timestamp": "1794711845123",
+            "hash": "378e69f787233e6bdd7e68467ff770afdc775fd81186ba7d727839c8a75802dd"
+          },
+          "authorization": null
+        },
+        {
+          "url": "https://canadia.test/gw/tps/api/payment/init",
+          "body": {
+            "amount": 1,
+            "ccy": "USD",
+            "externalId": "o7",
+            "paymentType": "KHQR",
+            "timestamp": "1794711845123",
+            "hash": "5d26ba84d554da49f9c96fc5e8dfe02fd84d228aa5192a59801ff5604ebda1a5"
+          },
+          "authorization": "Bearer eyJhbGciOiJIUzUxMiJ9.eyJleHAiOjE3OTQ3MTI0NDUuMTIzfQ.sig"
+        }
+      ],
+      "logs": [
+        [
+          "warn",
+          "Canadia /tps/api/payment/init refused: SOMETHING_NEW"
+        ]
+      ]
+    },
+    {
+      "name": "KHQR no code",
+      "call": "createKhqr",
+      "args": [
+        {
+          "externalId": "o7",
+          "amount": 100,
+          "currency": "USD"
+        }
+      ],
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":0,\"message\":null,\"errorCode\":null},\"data\":{\"token\":\"eyJhbGciOiJIUzUxMiJ9.eyJleHAiOjE3OTQ3MTI0NDUuMTIzfQ.sig\"}}"
+        },
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":5}}"
+        }
+      ],
+      "config": {},
+      "error": "CanadiaRefused",
+      "message": "Canadia Bank refused the request: unknown (NONE)",
+      "reason": "unknown",
+      "canadiaCode": "NONE",
+      "requests": [
+        {
+          "url": "https://canadia.test/gw/api/authenticate",
+          "body": {
+            "username": "shop-login",
+            "password": "shop-password",
+            "timestamp": "1794711845123",
+            "hash": "378e69f787233e6bdd7e68467ff770afdc775fd81186ba7d727839c8a75802dd"
+          },
+          "authorization": null
+        },
+        {
+          "url": "https://canadia.test/gw/tps/api/payment/init",
+          "body": {
+            "amount": 1,
+            "ccy": "USD",
+            "externalId": "o7",
+            "paymentType": "KHQR",
+            "timestamp": "1794711845123",
+            "hash": "5d26ba84d554da49f9c96fc5e8dfe02fd84d228aa5192a59801ff5604ebda1a5"
+          },
+          "authorization": "Bearer eyJhbGciOiJIUzUxMiJ9.eyJleHAiOjE3OTQ3MTI0NDUuMTIzfQ.sig"
+        }
+      ],
+      "logs": [
+        [
+          "warn",
+          "Canadia /tps/api/payment/init refused: no code"
+        ]
+      ]
+    },
+    {
+      "name": "KHQR token refused once",
+      "call": "createKhqr",
+      "args": [
+        {
+          "externalId": "o8",
+          "amount": 100,
+          "currency": "USD"
+        }
+      ],
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":0,\"message\":null,\"errorCode\":null},\"data\":{\"token\":\"eyJhbGciOiJIUzUxMiJ9.eyJleHAiOjE3OTQ3MTI0NDUuMTIzfQ.sig\"}}"
+        },
+        {
+          "status": 401,
+          "body": "{\"status\":{\"code\":1,\"message\":\"no\",\"errorCode\":\"PG_UNAUTHORIZED\"},\"data\":null}"
+        },
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":0,\"message\":null,\"errorCode\":null},\"data\":{\"token\":\"eyJhbGciOiJIUzUxMiJ9.eyJleHAiOjE3OTQ3MTI0NDUuMTIzfQ.sig\"}}"
+        },
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":0,\"message\":null,\"errorCode\":null},\"data\":{\"paymentId\":\"p\",\"paymentQr\":\"q\",\"paymentTimeoutMillis\":5}}"
+        }
+      ],
+      "config": {},
+      "result": {
+        "paymentId": "p",
+        "qr": "q",
+        "expiresAt": 5
+      },
+      "requests": [
+        {
+          "url": "https://canadia.test/gw/api/authenticate",
+          "body": {
+            "username": "shop-login",
+            "password": "shop-password",
+            "timestamp": "1794711845123",
+            "hash": "378e69f787233e6bdd7e68467ff770afdc775fd81186ba7d727839c8a75802dd"
+          },
+          "authorization": null
+        },
+        {
+          "url": "https://canadia.test/gw/tps/api/payment/init",
+          "body": {
+            "amount": 1,
+            "ccy": "USD",
+            "externalId": "o8",
+            "paymentType": "KHQR",
+            "timestamp": "1794711845123",
+            "hash": "896c6e67b9d1c80253dfda16a357eec5f50cfa095826fd56d7eea64e6dd3d718"
+          },
+          "authorization": "Bearer eyJhbGciOiJIUzUxMiJ9.eyJleHAiOjE3OTQ3MTI0NDUuMTIzfQ.sig"
+        },
+        {
+          "url": "https://canadia.test/gw/api/authenticate",
+          "body": {
+            "username": "shop-login",
+            "password": "shop-password",
+            "timestamp": "1794711845123",
+            "hash": "378e69f787233e6bdd7e68467ff770afdc775fd81186ba7d727839c8a75802dd"
+          },
+          "authorization": null
+        },
+        {
+          "url": "https://canadia.test/gw/tps/api/payment/init",
+          "body": {
+            "amount": 1,
+            "ccy": "USD",
+            "externalId": "o8",
+            "paymentType": "KHQR",
+            "timestamp": "1794711845123",
+            "hash": "896c6e67b9d1c80253dfda16a357eec5f50cfa095826fd56d7eea64e6dd3d718"
+          },
+          "authorization": "Bearer eyJhbGciOiJIUzUxMiJ9.eyJleHAiOjE3OTQ3MTI0NDUuMTIzfQ.sig"
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "sign-in refused",
+      "call": "createKhqr",
+      "args": [
+        {
+          "externalId": "o9",
+          "amount": 100,
+          "currency": "USD"
+        }
+      ],
+      "answers": [
+        {
+          "status": 401,
+          "body": "{\"status\":{\"code\":1,\"message\":\"no\",\"errorCode\":\"PG_UNAUTHORIZED\"},\"data\":null}"
+        }
+      ],
+      "config": {},
+      "error": "CanadiaRefused",
+      "message": "Canadia Bank refused the request: unauthorized (PG_UNAUTHORIZED)",
+      "reason": "unauthorized",
+      "canadiaCode": "PG_UNAUTHORIZED",
+      "requests": [
+        {
+          "url": "https://canadia.test/gw/api/authenticate",
+          "body": {
+            "username": "shop-login",
+            "password": "shop-password",
+            "timestamp": "1794711845123",
+            "hash": "378e69f787233e6bdd7e68467ff770afdc775fd81186ba7d727839c8a75802dd"
+          },
+          "authorization": null
+        }
+      ],
+      "logs": [
+        [
+          "warn",
+          "Canadia sign-in refused: PG_UNAUTHORIZED"
+        ]
+      ]
+    },
+    {
+      "name": "sign-in with no token",
+      "call": "createKhqr",
+      "args": [
+        {
+          "externalId": "o9",
+          "amount": 100,
+          "currency": "USD"
+        }
+      ],
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":0,\"message\":null,\"errorCode\":null},\"data\":{}}"
+        }
+      ],
+      "config": {},
+      "error": "CanadiaRefused",
+      "message": "Canadia Bank refused the request: unknown (NO_TOKEN)",
+      "reason": "unknown",
+      "canadiaCode": "NO_TOKEN",
+      "requests": [
+        {
+          "url": "https://canadia.test/gw/api/authenticate",
+          "body": {
+            "username": "shop-login",
+            "password": "shop-password",
+            "timestamp": "1794711845123",
+            "hash": "378e69f787233e6bdd7e68467ff770afdc775fd81186ba7d727839c8a75802dd"
+          },
+          "authorization": null
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "gateway down",
+      "call": "createKhqr",
+      "args": [
+        {
+          "externalId": "o10",
+          "amount": 100,
+          "currency": "USD"
+        }
+      ],
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":0,\"message\":null,\"errorCode\":null},\"data\":{\"token\":\"eyJhbGciOiJIUzUxMiJ9.eyJleHAiOjE3OTQ3MTI0NDUuMTIzfQ.sig\"}}"
+        },
+        {
+          "status": 503,
+          "body": "<html>down</html>"
+        }
+      ],
+      "config": {},
+      "error": "CanadiaUnreachable",
+      "message": "Canadia Bank did not answer",
+      "status": 503,
+      "requests": [
+        {
+          "url": "https://canadia.test/gw/api/authenticate",
+          "body": {
+            "username": "shop-login",
+            "password": "shop-password",
+            "timestamp": "1794711845123",
+            "hash": "378e69f787233e6bdd7e68467ff770afdc775fd81186ba7d727839c8a75802dd"
+          },
+          "authorization": null
+        },
+        {
+          "url": "https://canadia.test/gw/tps/api/payment/init",
+          "body": {
+            "amount": 1,
+            "ccy": "USD",
+            "externalId": "o10",
+            "paymentType": "KHQR",
+            "timestamp": "1794711845123",
+            "hash": "8ef01e6cdc88a40145259033186a5f3fcb30eddd871e89e8ca482658343e4092"
+          },
+          "authorization": "Bearer eyJhbGciOiJIUzUxMiJ9.eyJleHAiOjE3OTQ3MTI0NDUuMTIzfQ.sig"
+        }
+      ],
+      "logs": [
+        [
+          "warn",
+          "Canadia /tps/api/payment/init answered 503 with no status"
+        ]
+      ]
+    },
+    {
+      "name": "no answer",
+      "call": "createKhqr",
+      "args": [
+        {
+          "externalId": "o10",
+          "amount": 100,
+          "currency": "USD"
+        }
+      ],
+      "answers": [
+        null
+      ],
+      "config": {},
+      "error": "CanadiaUnreachable",
+      "message": "Canadia Bank did not answer",
+      "status": null,
+      "requests": [
+        {
+          "url": "https://canadia.test/gw/api/authenticate",
+          "body": {
+            "username": "shop-login",
+            "password": "shop-password",
+            "timestamp": "1794711845123",
+            "hash": "378e69f787233e6bdd7e68467ff770afdc775fd81186ba7d727839c8a75802dd"
+          },
+          "authorization": null
+        }
+      ],
+      "logs": [
+        [
+          "warn",
+          "Canadia /api/authenticate did not answer: offline"
+        ]
+      ]
+    },
+    {
+      "name": "KHQR not a format",
+      "call": "createKhqr",
+      "args": [
+        {
+          "externalId": "o11",
+          "amount": 100,
+          "currency": "USD",
+          "format": "gif"
+        }
+      ],
+      "answers": [],
+      "config": {},
+      "error": "CanadiaInput",
+      "message": "A QR is asked as 'string' or 'image', not 'gif'",
+      "problem": "format",
+      "requests": [],
+      "logs": []
+    },
+    {
+      "name": "status PENDING",
+      "call": "status",
+      "args": [
+        "o1"
+      ],
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":0,\"message\":null,\"errorCode\":null},\"data\":{\"token\":\"eyJhbGciOiJIUzUxMiJ9.eyJleHAiOjE3OTQ3MTI0NDUuMTIzfQ.sig\"}}"
+        },
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":0,\"message\":null,\"errorCode\":null},\"data\":{\"status\":\"PENDING\",\"refNumber\":\"FT1\",\"amount\":4.5,\"ccy\":\"USD\"}}"
+        }
+      ],
+      "config": {},
+      "result": {
+        "status": "pending",
+        "refNumber": "FT1",
+        "amount": 450,
+        "currency": "USD"
+      },
+      "requests": [
+        {
+          "url": "https://canadia.test/gw/api/authenticate",
+          "body": {
+            "username": "shop-login",
+            "password": "shop-password",
+            "timestamp": "1794711845123",
+            "hash": "378e69f787233e6bdd7e68467ff770afdc775fd81186ba7d727839c8a75802dd"
+          },
+          "authorization": null
+        },
+        {
+          "url": "https://canadia.test/gw/tps/api/payment/status",
+          "body": {
+            "type": "EXTERNAL_ID",
+            "externalId": "o1",
+            "timestamp": "1794711845123",
+            "hash": "9ccb1af60207db4effd6624d90a86b831dc4efd42f51fe61863ad6e610e5cb60"
+          },
+          "authorization": "Bearer eyJhbGciOiJIUzUxMiJ9.eyJleHAiOjE3OTQ3MTI0NDUuMTIzfQ.sig"
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "status SUCCESS",
+      "call": "status",
+      "args": [
+        "o1"
+      ],
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":0,\"message\":null,\"errorCode\":null},\"data\":{\"token\":\"eyJhbGciOiJIUzUxMiJ9.eyJleHAiOjE3OTQ3MTI0NDUuMTIzfQ.sig\"}}"
+        },
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":0,\"message\":null,\"errorCode\":null},\"data\":{\"status\":\"SUCCESS\",\"refNumber\":\"FT1\",\"amount\":4.5,\"ccy\":\"USD\"}}"
+        }
+      ],
+      "config": {},
+      "result": {
+        "status": "paid",
+        "refNumber": "FT1",
+        "amount": 450,
+        "currency": "USD"
+      },
+      "requests": [
+        {
+          "url": "https://canadia.test/gw/api/authenticate",
+          "body": {
+            "username": "shop-login",
+            "password": "shop-password",
+            "timestamp": "1794711845123",
+            "hash": "378e69f787233e6bdd7e68467ff770afdc775fd81186ba7d727839c8a75802dd"
+          },
+          "authorization": null
+        },
+        {
+          "url": "https://canadia.test/gw/tps/api/payment/status",
+          "body": {
+            "type": "EXTERNAL_ID",
+            "externalId": "o1",
+            "timestamp": "1794711845123",
+            "hash": "9ccb1af60207db4effd6624d90a86b831dc4efd42f51fe61863ad6e610e5cb60"
+          },
+          "authorization": "Bearer eyJhbGciOiJIUzUxMiJ9.eyJleHAiOjE3OTQ3MTI0NDUuMTIzfQ.sig"
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "status FAILED",
+      "call": "status",
+      "args": [
+        "o1"
+      ],
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":0,\"message\":null,\"errorCode\":null},\"data\":{\"token\":\"eyJhbGciOiJIUzUxMiJ9.eyJleHAiOjE3OTQ3MTI0NDUuMTIzfQ.sig\"}}"
+        },
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":0,\"message\":null,\"errorCode\":null},\"data\":{\"status\":\"FAILED\",\"refNumber\":\"FT1\",\"amount\":4.5,\"ccy\":\"USD\"}}"
+        }
+      ],
+      "config": {},
+      "result": {
+        "status": "failed",
+        "refNumber": "FT1",
+        "amount": 450,
+        "currency": "USD"
+      },
+      "requests": [
+        {
+          "url": "https://canadia.test/gw/api/authenticate",
+          "body": {
+            "username": "shop-login",
+            "password": "shop-password",
+            "timestamp": "1794711845123",
+            "hash": "378e69f787233e6bdd7e68467ff770afdc775fd81186ba7d727839c8a75802dd"
+          },
+          "authorization": null
+        },
+        {
+          "url": "https://canadia.test/gw/tps/api/payment/status",
+          "body": {
+            "type": "EXTERNAL_ID",
+            "externalId": "o1",
+            "timestamp": "1794711845123",
+            "hash": "9ccb1af60207db4effd6624d90a86b831dc4efd42f51fe61863ad6e610e5cb60"
+          },
+          "authorization": "Bearer eyJhbGciOiJIUzUxMiJ9.eyJleHAiOjE3OTQ3MTI0NDUuMTIzfQ.sig"
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "status CANCELLED",
+      "call": "status",
+      "args": [
+        "o1"
+      ],
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":0,\"message\":null,\"errorCode\":null},\"data\":{\"token\":\"eyJhbGciOiJIUzUxMiJ9.eyJleHAiOjE3OTQ3MTI0NDUuMTIzfQ.sig\"}}"
+        },
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":0,\"message\":null,\"errorCode\":null},\"data\":{\"status\":\"CANCELLED\",\"refNumber\":\"FT1\",\"amount\":4.5,\"ccy\":\"USD\"}}"
+        }
+      ],
+      "config": {},
+      "result": {
+        "status": "cancelled",
+        "refNumber": "FT1",
+        "amount": 450,
+        "currency": "USD"
+      },
+      "requests": [
+        {
+          "url": "https://canadia.test/gw/api/authenticate",
+          "body": {
+            "username": "shop-login",
+            "password": "shop-password",
+            "timestamp": "1794711845123",
+            "hash": "378e69f787233e6bdd7e68467ff770afdc775fd81186ba7d727839c8a75802dd"
+          },
+          "authorization": null
+        },
+        {
+          "url": "https://canadia.test/gw/tps/api/payment/status",
+          "body": {
+            "type": "EXTERNAL_ID",
+            "externalId": "o1",
+            "timestamp": "1794711845123",
+            "hash": "9ccb1af60207db4effd6624d90a86b831dc4efd42f51fe61863ad6e610e5cb60"
+          },
+          "authorization": "Bearer eyJhbGciOiJIUzUxMiJ9.eyJleHAiOjE3OTQ3MTI0NDUuMTIzfQ.sig"
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "status WHATEVER",
+      "call": "status",
+      "args": [
+        "o1"
+      ],
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":0,\"message\":null,\"errorCode\":null},\"data\":{\"token\":\"eyJhbGciOiJIUzUxMiJ9.eyJleHAiOjE3OTQ3MTI0NDUuMTIzfQ.sig\"}}"
+        },
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":0,\"message\":null,\"errorCode\":null},\"data\":{\"status\":\"WHATEVER\",\"refNumber\":\"FT1\",\"amount\":4.5,\"ccy\":\"USD\"}}"
+        }
+      ],
+      "config": {},
+      "result": {
+        "status": "pending",
+        "refNumber": "FT1",
+        "amount": 450,
+        "currency": "USD"
+      },
+      "requests": [
+        {
+          "url": "https://canadia.test/gw/api/authenticate",
+          "body": {
+            "username": "shop-login",
+            "password": "shop-password",
+            "timestamp": "1794711845123",
+            "hash": "378e69f787233e6bdd7e68467ff770afdc775fd81186ba7d727839c8a75802dd"
+          },
+          "authorization": null
+        },
+        {
+          "url": "https://canadia.test/gw/tps/api/payment/status",
+          "body": {
+            "type": "EXTERNAL_ID",
+            "externalId": "o1",
+            "timestamp": "1794711845123",
+            "hash": "9ccb1af60207db4effd6624d90a86b831dc4efd42f51fe61863ad6e610e5cb60"
+          },
+          "authorization": "Bearer eyJhbGciOiJIUzUxMiJ9.eyJleHAiOjE3OTQ3MTI0NDUuMTIzfQ.sig"
+        }
+      ],
+      "logs": [
+        [
+          "warn",
+          "Canadia status WHATEVER is not known: read as pending"
+        ]
+      ]
+    },
+    {
+      "name": "status no amount",
+      "call": "status",
+      "args": [
+        "o1"
+      ],
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":0,\"message\":null,\"errorCode\":null},\"data\":{\"token\":\"eyJhbGciOiJIUzUxMiJ9.eyJleHAiOjE3OTQ3MTI0NDUuMTIzfQ.sig\"}}"
+        },
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":0,\"message\":null,\"errorCode\":null},\"data\":{\"status\":\"PENDING\",\"amount\":\"4.5\",\"ccy\":\"USD\"}}"
+        }
+      ],
+      "config": {},
+      "result": {
+        "status": "pending",
+        "refNumber": null,
+        "amount": null,
+        "currency": null
+      },
+      "requests": [
+        {
+          "url": "https://canadia.test/gw/api/authenticate",
+          "body": {
+            "username": "shop-login",
+            "password": "shop-password",
+            "timestamp": "1794711845123",
+            "hash": "378e69f787233e6bdd7e68467ff770afdc775fd81186ba7d727839c8a75802dd"
+          },
+          "authorization": null
+        },
+        {
+          "url": "https://canadia.test/gw/tps/api/payment/status",
+          "body": {
+            "type": "EXTERNAL_ID",
+            "externalId": "o1",
+            "timestamp": "1794711845123",
+            "hash": "9ccb1af60207db4effd6624d90a86b831dc4efd42f51fe61863ad6e610e5cb60"
+          },
+          "authorization": "Bearer eyJhbGciOiJIUzUxMiJ9.eyJleHAiOjE3OTQ3MTI0NDUuMTIzfQ.sig"
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "status riel",
+      "call": "status",
+      "args": [
+        "o1"
+      ],
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":0,\"message\":null,\"errorCode\":null},\"data\":{\"token\":\"eyJhbGciOiJIUzUxMiJ9.eyJleHAiOjE3OTQ3MTI0NDUuMTIzfQ.sig\"}}"
+        },
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":0,\"message\":null,\"errorCode\":null},\"data\":{\"status\":\"SUCCESS\",\"refNumber\":\"FT2\",\"amount\":20900,\"ccy\":\"KHR\"}}"
+        }
+      ],
+      "config": {},
+      "result": {
+        "status": "paid",
+        "refNumber": "FT2",
+        "amount": 20900,
+        "currency": "KHR"
+      },
+      "requests": [
+        {
+          "url": "https://canadia.test/gw/api/authenticate",
+          "body": {
+            "username": "shop-login",
+            "password": "shop-password",
+            "timestamp": "1794711845123",
+            "hash": "378e69f787233e6bdd7e68467ff770afdc775fd81186ba7d727839c8a75802dd"
+          },
+          "authorization": null
+        },
+        {
+          "url": "https://canadia.test/gw/tps/api/payment/status",
+          "body": {
+            "type": "EXTERNAL_ID",
+            "externalId": "o1",
+            "timestamp": "1794711845123",
+            "hash": "9ccb1af60207db4effd6624d90a86b831dc4efd42f51fe61863ad6e610e5cb60"
+          },
+          "authorization": "Bearer eyJhbGciOiJIUzUxMiJ9.eyJleHAiOjE3OTQ3MTI0NDUuMTIzfQ.sig"
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "status expired",
+      "call": "status",
+      "args": [
+        "o1"
+      ],
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":0,\"message\":null,\"errorCode\":null},\"data\":{\"token\":\"eyJhbGciOiJIUzUxMiJ9.eyJleHAiOjE3OTQ3MTI0NDUuMTIzfQ.sig\"}}"
+        },
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":1,\"message\":\"no\",\"errorCode\":\"PG_GET_STATUS_FAILED\"},\"data\":null}"
+        }
+      ],
+      "config": {},
+      "result": {
+        "status": "expired",
+        "refNumber": null,
+        "amount": null,
+        "currency": null
+      },
+      "requests": [
+        {
+          "url": "https://canadia.test/gw/api/authenticate",
+          "body": {
+            "username": "shop-login",
+            "password": "shop-password",
+            "timestamp": "1794711845123",
+            "hash": "378e69f787233e6bdd7e68467ff770afdc775fd81186ba7d727839c8a75802dd"
+          },
+          "authorization": null
+        },
+        {
+          "url": "https://canadia.test/gw/tps/api/payment/status",
+          "body": {
+            "type": "EXTERNAL_ID",
+            "externalId": "o1",
+            "timestamp": "1794711845123",
+            "hash": "9ccb1af60207db4effd6624d90a86b831dc4efd42f51fe61863ad6e610e5cb60"
+          },
+          "authorization": "Bearer eyJhbGciOiJIUzUxMiJ9.eyJleHAiOjE3OTQ3MTI0NDUuMTIzfQ.sig"
+        }
+      ],
+      "logs": [
+        [
+          "warn",
+          "Canadia /tps/api/payment/status refused: PG_GET_STATUS_FAILED"
+        ]
+      ]
+    },
+    {
+      "name": "status not found",
+      "call": "status",
+      "args": [
+        "o1"
+      ],
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":0,\"message\":null,\"errorCode\":null},\"data\":{\"token\":\"eyJhbGciOiJIUzUxMiJ9.eyJleHAiOjE3OTQ3MTI0NDUuMTIzfQ.sig\"}}"
+        },
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":1,\"message\":\"no\",\"errorCode\":\"PYM_NOT_FOUND\"},\"data\":null}"
+        }
+      ],
+      "config": {},
+      "error": "CanadiaRefused",
+      "message": "Canadia Bank refused the request: not_found (PYM_NOT_FOUND)",
+      "reason": "not_found",
+      "canadiaCode": "PYM_NOT_FOUND",
+      "requests": [
+        {
+          "url": "https://canadia.test/gw/api/authenticate",
+          "body": {
+            "username": "shop-login",
+            "password": "shop-password",
+            "timestamp": "1794711845123",
+            "hash": "378e69f787233e6bdd7e68467ff770afdc775fd81186ba7d727839c8a75802dd"
+          },
+          "authorization": null
+        },
+        {
+          "url": "https://canadia.test/gw/tps/api/payment/status",
+          "body": {
+            "type": "EXTERNAL_ID",
+            "externalId": "o1",
+            "timestamp": "1794711845123",
+            "hash": "9ccb1af60207db4effd6624d90a86b831dc4efd42f51fe61863ad6e610e5cb60"
+          },
+          "authorization": "Bearer eyJhbGciOiJIUzUxMiJ9.eyJleHAiOjE3OTQ3MTI0NDUuMTIzfQ.sig"
+        }
+      ],
+      "logs": [
+        [
+          "warn",
+          "Canadia /tps/api/payment/status refused: PYM_NOT_FOUND"
+        ]
+      ]
+    },
+    {
+      "name": "refund whole",
+      "call": "refund",
+      "args": [
+        {
+          "refNumber": "FT1",
+          "reason": "Customer dispute"
+        }
+      ],
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":0,\"message\":null,\"errorCode\":null},\"data\":{\"token\":\"eyJhbGciOiJIUzUxMiJ9.eyJleHAiOjE3OTQ3MTI0NDUuMTIzfQ.sig\"}}"
+        },
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":0,\"message\":null,\"errorCode\":null},\"data\":{\"refundTrxnRef\":\"FT9\",\"refundTrxnDate\":\"20261114 10:00:00\",\"refundAmount\":9.9,\"refundCcy\":\"USD\"}}"
+        }
+      ],
+      "config": {},
+      "result": {
+        "refundRef": "FT9",
+        "amount": 990,
+        "currency": "USD",
+        "at": "20261114 10:00:00"
+      },
+      "requests": [
+        {
+          "url": "https://canadia.test/gw/api/authenticate",
+          "body": {
+            "username": "shop-login",
+            "password": "shop-password",
+            "timestamp": "1794711845123",
+            "hash": "378e69f787233e6bdd7e68467ff770afdc775fd81186ba7d727839c8a75802dd"
+          },
+          "authorization": null
+        },
+        {
+          "url": "https://canadia.test/gw/tps/api/payment/refund",
+          "body": {
+            "refNumber": "FT1",
+            "reason": "Customer dispute",
+            "timestamp": "1794711845123",
+            "hash": "471c61e6fb82e77fce9bac3149e2276db90775683f211af7f4943b7614184e05"
+          },
+          "authorization": "Bearer eyJhbGciOiJIUzUxMiJ9.eyJleHAiOjE3OTQ3MTI0NDUuMTIzfQ.sig"
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "refund partial",
+      "call": "refund",
+      "args": [
+        {
+          "refNumber": "FT1",
+          "reason": "Customer dispute",
+          "amount": 990,
+          "currency": "USD"
+        }
+      ],
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":0,\"message\":null,\"errorCode\":null},\"data\":{\"token\":\"eyJhbGciOiJIUzUxMiJ9.eyJleHAiOjE3OTQ3MTI0NDUuMTIzfQ.sig\"}}"
+        },
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":0,\"message\":null,\"errorCode\":null},\"data\":{\"refundTrxnRef\":\"FT9\",\"refundTrxnDate\":\"d\",\"refundAmount\":\"9.90\"}}"
+        }
+      ],
+      "config": {},
+      "result": {
+        "refundRef": "FT9",
+        "amount": 990,
+        "currency": "USD",
+        "at": "d"
+      },
+      "requests": [
+        {
+          "url": "https://canadia.test/gw/api/authenticate",
+          "body": {
+            "username": "shop-login",
+            "password": "shop-password",
+            "timestamp": "1794711845123",
+            "hash": "378e69f787233e6bdd7e68467ff770afdc775fd81186ba7d727839c8a75802dd"
+          },
+          "authorization": null
+        },
+        {
+          "url": "https://canadia.test/gw/tps/api/payment/refund",
+          "body": {
+            "refNumber": "FT1",
+            "amount": 9.9,
+            "ccy": "USD",
+            "reason": "Customer dispute",
+            "timestamp": "1794711845123",
+            "hash": "55aa92b0613e41d29f163cb6ab27f79383d88555067e601cae29b58b68458bc9"
+          },
+          "authorization": "Bearer eyJhbGciOiJIUzUxMiJ9.eyJleHAiOjE3OTQ3MTI0NDUuMTIzfQ.sig"
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "refund no amount back",
+      "call": "refund",
+      "args": [
+        {
+          "refNumber": "FT1",
+          "reason": "x",
+          "amount": 20900,
+          "currency": "KHR"
+        }
+      ],
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":0,\"message\":null,\"errorCode\":null},\"data\":{\"token\":\"eyJhbGciOiJIUzUxMiJ9.eyJleHAiOjE3OTQ3MTI0NDUuMTIzfQ.sig\"}}"
+        },
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":0,\"message\":null,\"errorCode\":null},\"data\":{}}"
+        }
+      ],
+      "config": {},
+      "result": {
+        "refundRef": "",
+        "amount": null,
+        "currency": "KHR",
+        "at": ""
+      },
+      "requests": [
+        {
+          "url": "https://canadia.test/gw/api/authenticate",
+          "body": {
+            "username": "shop-login",
+            "password": "shop-password",
+            "timestamp": "1794711845123",
+            "hash": "378e69f787233e6bdd7e68467ff770afdc775fd81186ba7d727839c8a75802dd"
+          },
+          "authorization": null
+        },
+        {
+          "url": "https://canadia.test/gw/tps/api/payment/refund",
+          "body": {
+            "refNumber": "FT1",
+            "amount": 20900,
+            "ccy": "KHR",
+            "reason": "x",
+            "timestamp": "1794711845123",
+            "hash": "4258a0aca985b056749a5ddcf5e62ebff78dfc617f0f68ea02c63cef59cf3c92"
+          },
+          "authorization": "Bearer eyJhbGciOiJIUzUxMiJ9.eyJleHAiOjE3OTQ3MTI0NDUuMTIzfQ.sig"
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "refund partial no currency",
+      "call": "refund",
+      "args": [
+        {
+          "refNumber": "FT1",
+          "reason": "x",
+          "amount": 100
+        }
+      ],
+      "answers": [],
+      "config": {},
+      "error": "CanadiaInput",
+      "message": "A partial refund needs a whole amount above zero and its currency.",
+      "problem": "amount",
+      "requests": [],
+      "logs": []
+    },
+    {
+      "name": "refund partial zero",
+      "call": "refund",
+      "args": [
+        {
+          "refNumber": "FT1",
+          "reason": "x",
+          "amount": 0,
+          "currency": "USD"
+        }
+      ],
+      "answers": [],
+      "config": {},
+      "error": "CanadiaInput",
+      "message": "A partial refund needs a whole amount above zero and its currency.",
+      "problem": "amount",
+      "requests": [],
+      "logs": []
+    },
+    {
+      "name": "refund maintenance",
+      "call": "refund",
+      "args": [
+        {
+          "refNumber": "FT1",
+          "reason": "x"
+        }
+      ],
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":0,\"message\":null,\"errorCode\":null},\"data\":{\"token\":\"eyJhbGciOiJIUzUxMiJ9.eyJleHAiOjE3OTQ3MTI0NDUuMTIzfQ.sig\"}}"
+        },
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":1,\"message\":\"no\",\"errorCode\":\"PG_SYSTEM_UNDER_MAINTENANCE\"},\"data\":null}"
+        }
+      ],
+      "config": {},
+      "error": "CanadiaRefused",
+      "message": "Canadia Bank refused the request: maintenance (PG_SYSTEM_UNDER_MAINTENANCE)",
+      "reason": "maintenance",
+      "canadiaCode": "PG_SYSTEM_UNDER_MAINTENANCE",
+      "requests": [
+        {
+          "url": "https://canadia.test/gw/api/authenticate",
+          "body": {
+            "username": "shop-login",
+            "password": "shop-password",
+            "timestamp": "1794711845123",
+            "hash": "378e69f787233e6bdd7e68467ff770afdc775fd81186ba7d727839c8a75802dd"
+          },
+          "authorization": null
+        },
+        {
+          "url": "https://canadia.test/gw/tps/api/payment/refund",
+          "body": {
+            "refNumber": "FT1",
+            "reason": "x",
+            "timestamp": "1794711845123",
+            "hash": "2656a20bf5ede2b348acf3a731ece8fdab3f1d14089f065b7b9b4f2eac9393d2"
+          },
+          "authorization": "Bearer eyJhbGciOiJIUzUxMiJ9.eyJleHAiOjE3OTQ3MTI0NDUuMTIzfQ.sig"
+        }
+      ],
+      "logs": [
+        [
+          "warn",
+          "Canadia /tps/api/payment/refund refused: PG_SYSTEM_UNDER_MAINTENANCE"
+        ]
+      ]
+    }
+  ],
+  "keptToken": {
+    "answers": [
+      {
+        "status": 200,
+        "body": "{\"status\":{\"code\":0,\"message\":null,\"errorCode\":null},\"data\":{\"token\":\"eyJhbGciOiJIUzUxMiJ9.eyJleHAiOjE3OTQ3MTI0NDUuMTIzfQ.sig\"}}"
+      },
+      {
+        "status": 200,
+        "body": "{\"status\":{\"code\":0,\"message\":null,\"errorCode\":null},\"data\":{\"paymentQr\":\"q\",\"paymentTimeoutMillis\":1}}"
+      },
+      {
+        "status": 200,
+        "body": "{\"status\":{\"code\":0,\"message\":null,\"errorCode\":null},\"data\":{\"status\":\"SUCCESS\"}}"
+      }
+    ],
+    "result": {
+      "status": "paid",
+      "refNumber": null,
+      "amount": null,
+      "currency": null
+    },
+    "requests": [
+      {
+        "url": "https://canadia.test/gw/api/authenticate",
+        "body": {
+          "username": "shop-login",
+          "password": "shop-password",
+          "timestamp": "1794711845123",
+          "hash": "378e69f787233e6bdd7e68467ff770afdc775fd81186ba7d727839c8a75802dd"
+        },
+        "authorization": null
+      },
+      {
+        "url": "https://canadia.test/gw/tps/api/payment/init",
+        "body": {
+          "amount": 1,
+          "ccy": "USD",
+          "externalId": "o1",
+          "paymentType": "KHQR",
+          "timestamp": "1794711845123",
+          "hash": "944b0ba692ca7b8b025dc8a85517220bd1eb6405aea0e35a1ac35479a2724933"
+        },
+        "authorization": "Bearer eyJhbGciOiJIUzUxMiJ9.eyJleHAiOjE3OTQ3MTI0NDUuMTIzfQ.sig"
+      },
+      {
+        "url": "https://canadia.test/gw/tps/api/payment/status",
+        "body": {
+          "type": "EXTERNAL_ID",
+          "externalId": "o1",
+          "timestamp": "1794711845123",
+          "hash": "9ccb1af60207db4effd6624d90a86b831dc4efd42f51fe61863ad6e610e5cb60"
+        },
+        "authorization": "Bearer eyJhbGciOiJIUzUxMiJ9.eyJleHAiOjE3OTQ3MTI0NDUuMTIzfQ.sig"
+      }
+    ]
+  },
+  "canadiaHash": [
+    {
+      "apiKey": "key",
+      "values": [
+        "100",
+        "order_1",
+        "KHR"
+      ],
+      "timestampMs": 1700000000000,
+      "hash": "643d23d988645ca2c51397df84b492c04d08cef2b047e2d92c109f9b9e314af5"
+    },
+    {
+      "apiKey": "canadia-key-for-vectors",
+      "values": [
+        "shop-login",
+        "shop-password"
+      ],
+      "timestampMs": 1763176145123,
+      "hash": "7692a2b4b165cf3b4e0fb20a80e7f5e17ce12c3667906e16123423c2a643671e"
+    },
+    {
+      "apiKey": "k",
+      "values": [
+        "4.5",
+        "o1",
+        "USD"
+      ],
+      "timestampMs": 1,
+      "hash": "d5c11e55625424cb93802c2b5534b1005eac76eba2c92415057f2c97780d17b1"
+    },
+    {
+      "apiKey": "k",
+      "values": [
+        "Customer dispute",
+        "FT1",
+        "9.9",
+        "USD"
+      ],
+      "timestampMs": 1763190000123,
+      "hash": "6e9c9239669c1538188d8d81b3746fd183af9b439ab276bbe3947af5d4b40fb1"
+    },
+    {
+      "apiKey": "ключ",
+      "values": [
+        "ស្រះ"
+      ],
+      "timestampMs": 5,
+      "hash": "d3806d299d7086566d405ffa098b4fe83162fabb98ff434a316031619f620b9b"
+    }
+  ],
+  "jwtExpiresAt": [
+    {
+      "token": "eyJhbGciOiJIUzUxMiJ9.eyJleHAiOjE3NjMxOTM2MDB9.sig",
+      "ms": 1763193600000
+    },
+    {
+      "token": "eyJhbGciOiJIUzUxMiJ9.eyJleHAiOjE3NjMxOTM2MDAuNX0.sig",
+      "ms": 1763193600500
+    },
+    {
+      "token": "eyJhbGciOiJIUzUxMiJ9.e30.sig",
+      "ms": null
+    },
+    {
+      "token": "eyJhbGciOiJIUzUxMiJ9.eyJleHAiOiIxIn0.sig",
+      "ms": null
+    },
+    {
+      "token": "nodots",
+      "ms": null
+    },
+    {
+      "token": "a.!!!.c",
+      "ms": null
+    },
+    {
+      "token": "a..c",
+      "ms": null
+    },
+    {
+      "token": "eyJhbGciOiJIUzUxMiJ9.eyJleHAiOjE3OTQ3MTI0NDUuMTIzfQ.sig",
+      "ms": 1794712445123
+    }
+  ],
+  "constants": {
+    "CANADIA_URL": "https://pay.canadiabank.com.kh/payment-gateway/v2",
+    "CANADIA_SANDBOX_URL": "https://sandbox-pay.canadiabank.com.kh/sandbox",
+    "CANADIA_PATHS": {
+      "authenticate": "/api/authenticate",
+      "init": "/tps/api/payment/init",
+      "status": "/tps/api/payment/status",
+      "refund": "/tps/api/payment/refund"
+    },
+    "CANADIA_REFUSALS": {
+      "PG_UNAUTHORIZED": "unauthorized",
+      "PG_INVALID_REQUEST": "invalid_request",
+      "PG_EXTERNAL_ID_EXIST": "duplicate",
+      "PYM_NOT_FOUND": "not_found",
+      "PG_GET_STATUS_FAILED": "expired",
+      "PG_GENERATE_DEEPLINK_FAILED": "deeplink",
+      "PG_MERCHANT_INACTIVE": "merchant_inactive",
+      "PG_MERCHANT_NOT_EXIST": "merchant_unknown",
+      "PG_MERCHANT_UNAUTHORIZED": "merchant_unauthorized",
+      "PG_SYSTEM_UNDER_MAINTENANCE": "maintenance"
+    }
+  }
+}

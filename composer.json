@@ -1,0 +1,47 @@
+{
+    "name": "basilbook/canadia",
+    "description": "Canadia Bank's KHQR gateway for PHP: a KHQR for an amount (string or image), where a payment stands, refunds, and the gateway's signing. Framework-free, PSR-18. The PHP twin of @basilbook/canadia.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": ["canadia", "canadia-bank", "khqr", "cambodia", "payments", "psr-18"],
+    "homepage": "https://github.com/basilbook/canadia-php",
+    "authors": [
+        { "name": "BasilBook", "homepage": "https://github.com/basilbook" }
+    ],
+    "require": {
+        "php": ">=8.1",
+        "ext-json": "*",
+        "basilbook/khqr": "^0.1",
+        "psr/http-client": "^1.0",
+        "psr/http-factory": "^1.0",
+        "psr/http-message": "^1.1 || ^2.0"
+    },
+    "require-dev": {
+        "guzzlehttp/guzzle": "^7.8",
+        "phpunit/phpunit": "^10.5 || ^11.0"
+    },
+    "suggest": {
+        "guzzlehttp/guzzle": "Used as the HTTP client when you do not pass a PSR-18 client of your own.",
+        "ext-gd": "To draw a KHQR picture (format 'image')."
+    },
+    "autoload": {
+        "psr-4": { "BasilBook\\Canadia\\": "src/" }
+    },
+    "autoload-dev": {
+        "psr-4": { "BasilBook\\Canadia\\Tests\\": "tests/" }
+    },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../khqr",
+            "options": { "symlink": false, "versions": { "basilbook/khqr": "0.1.0" } }
+        }
+    ],
+    "scripts": {
+        "test": "phpunit"
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable"
+}
