@@ -1,9 +1,16 @@
 # Changelog
 
-All notable changes to `basilbook/canadia`. Versions follow [Semantic Versioning](https://semver.org/)
+All notable changes to `bill-and-go/canadia` (`basilbook/canadia` until 0.1.1). Versions follow [Semantic Versioning](https://semver.org/)
 and move in step with the npm twin, `@bill-and-go/canadia`: the same version for the same calls and the
 same behavior.
 
+
+## 0.1.1
+
+Renamed: the package is `bill-and-go/canadia` on Packagist, from `github.com/Bill-and-Go/canadia-php`, made
+by bill&go. `basilbook/canadia` is abandoned for it. Nothing else changed: the namespace, the calls and
+their behavior are as in 0.1.0. To move, `composer remove basilbook/canadia` and `composer require
+bill-and-go/canadia`.
 ## 0.1.0 (unreleased)
 
 The first release: the same calls as `@bill-and-go/canadia` 0.1.0, checked against the TypeScript's test
