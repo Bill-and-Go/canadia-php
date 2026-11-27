@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace BasilBook\Canadia;
 
-/** What Canadia says about one payment, asked by your `externalId` (`CanadiaPayment` in `@basilbook/canadia`). */
+/** What Canadia says about one payment, asked by your `externalId` (`CanadiaPayment` in `@bill-and-go/canadia`). */
 final class CanadiaPayment
 {
     public const PENDING = 'pending';

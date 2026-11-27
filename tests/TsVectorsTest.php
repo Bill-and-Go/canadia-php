@@ -9,7 +9,7 @@ use BasilBook\Canadia\Exception\CanadiaException;
 use PHPUnit\Framework\TestCase;
 
 /**
- * What the TypeScript `@basilbook/canadia` sent, returned and threw for the same calls and the same
+ * What the TypeScript `@bill-and-go/canadia` sent, returned and threw for the same calls and the same
  * answers from Canadia's gateway (tests/fixtures/ts-vectors.json, written by packages/php-vectors.mjs
  * from the built package): the sign-in, the kept token, every hash and every reading. PHP must do
  * exactly the same: a failure here is a difference between the two.

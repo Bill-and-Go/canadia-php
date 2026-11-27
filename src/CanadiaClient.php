@@ -23,7 +23,7 @@ use Psr\Http\Message\StreamFactoryInterface;
  * token and tries once more. Every refusal is a typed exception.
  *
  * Money is integer minor units plus a currency code; Canadia is sent major units (4.5).
- * The PHP twin of `CanadiaClient` in `@basilbook/canadia`: the same calls, the same requests.
+ * The PHP twin of `CanadiaClient` in `@bill-and-go/canadia`: the same calls, the same requests.
  */
 final class CanadiaClient
 {

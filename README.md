@@ -1,12 +1,12 @@
-# basilbook/canadia
+# bill-and-go/canadia
 
 Canadia Bank's KHQR payment gateway for PHP: a KHQR for an amount from a shop's own Canadia
 merchant (as the text or as an image), where a payment stands, and refunds. The sign-in token is
 kept for you. No framework: give it the merchant's login and, if you like, your own PSR-18 HTTP
 client. Your credentials are passed in, never read from the environment.
 
-Made by BasilBook, MIT licensed; Bill&Go takes its Canadia payments with the npm twin,
-[`@basilbook/canadia`](https://www.npmjs.com/package/@basilbook/canadia). **The two have the same
+Made by bill&go, MIT licensed; BasilBook takes its Canadia payments with the npm twin,
+[`@bill-and-go/canadia`](https://www.npmjs.com/package/@bill-and-go/canadia). **The two have the same
 calls, with the same names, the same results and the same errors**, and the tests check PHP signs
 and sends the very bytes the TypeScript does. The whole family is listed in
 [packages/README.md](../../README.md).
@@ -28,7 +28,7 @@ and sends the very bytes the TypeScript does. The whole family is listed in
 ## Install
 
 ```bash
-composer require basilbook/canadia guzzlehttp/guzzle
+composer require bill-and-go/canadia guzzlehttp/guzzle
 ```
 
 Guzzle is only the default HTTP client; pass your own PSR-18 client and PSR-17 factories to leave it out.
@@ -72,7 +72,7 @@ Before settling, check `$payment->amount` and `$payment->currency` are what the 
 ## A string or an image
 
 Canadia sends the text only. `createKhqr(..., format: 'image')` also gives `$khqr->image`, a data
-URL drawn from the text with `Khqr::image` from [`basilbook/khqr`](../khqr/README.md):
+URL drawn from the text with `Khqr::image` from [`bill-and-go/khqr`](../khqr/README.md):
 
 ```php
 $khqr = $canadia->createKhqr('ORD-1', 450, 'USD', format: 'image', image: ['size' => 300]);
@@ -204,7 +204,7 @@ Constants: `URL`, `SANDBOX_URL`, `PATHS` (`authenticate`, `init`, `status`, `ref
 
 ## The same calls as the TypeScript
 
-| TypeScript (`@basilbook/canadia`) | PHP |
+| TypeScript (`@bill-and-go/canadia`) | PHP |
 |---|---|
 | `new CanadiaClient(config)` | `new CanadiaClient($config)` |
 | `createKhqr({ externalId, amount, currency, customerName, callbackUrl, format, image })` | `createKhqr(externalId:, amount:, currency:, customerName:, callbackUrl:, format:, image:)` |
@@ -238,7 +238,7 @@ Try the sandbox before going live.
 
 ```bash
 cd packages/php/canadia
-composer install       # takes basilbook/khqr from ../khqr
+composer install       # takes bill-and-go/khqr from ../khqr
 composer test
 ```
 

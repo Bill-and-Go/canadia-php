@@ -7,7 +7,7 @@
          failOnWarning="true"
          failOnRisky="true">
     <testsuites>
-        <testsuite name="basilbook/canadia">
+        <testsuite name="bill-and-go/canadia">
             <directory>tests</directory>
         </testsuite>
     </testsuites>

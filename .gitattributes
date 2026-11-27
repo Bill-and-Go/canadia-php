@@ -1,4 +1,4 @@
-# What `composer require basilbook/canadia` downloads: src/, README, CHANGELOG, LICENSE.
+# What `composer require bill-and-go/canadia` downloads: src/, README, CHANGELOG, LICENSE.
 /tests               export-ignore
 /phpunit.xml.dist    export-ignore
 /.gitattributes      export-ignore

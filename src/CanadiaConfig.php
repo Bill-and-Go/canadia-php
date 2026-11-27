@@ -6,7 +6,7 @@ namespace BasilBook\Canadia;
 
 /**
  * One shop's Canadia Bank merchant login. Passed in, never read from the environment. Never log it.
- * The PHP twin of `CanadiaConfig` in `@basilbook/canadia`, with the same keys.
+ * The PHP twin of `CanadiaConfig` in `@bill-and-go/canadia`, with the same keys.
  */
 final class CanadiaConfig
 {
